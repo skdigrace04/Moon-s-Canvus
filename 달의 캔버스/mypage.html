@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <title>달의 캔버스</title>
+    <meta content="" name="description">
+    <meta content="" name="keywords">
+
+    <!-- Favicons -->
+    <link href="assets/img/icon.png" rel="icon">
+    <link href="assets/img/icon.png" rel="apple-touch-icon">
+
+    <!-- Vendor CSS Files -->
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+    <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
+    <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+    <!-- Template Main CSS File -->
+    <link href="assets/css/mypage.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column">
+    <main class="flex-shrink-0">
+        <!-- Page content-->
+        <div class="logo-container">
+            <img src="assets/img/icon.png" alt="달의 캔버스 아이콘" class="logo-icon">
+            <a href="index.html">
+                <img src="assets/img/logo_c.png" alt="달의 캔버스 로고" class="logo">
+            </a>
+        </div>
+        <section class="py-5">
+            <div class="container px-5">
+                <!-- Login form-->
+                <div class="bg-light rounded-4 py-5 px-4 px-md-5">
+                    <div class="text-center mb-5">
+                        <div class="profile">
+                            <h1 class="fw-bolder">마이페이지</h1>
+
+                            <label for="imageInput" class="profile-wrapper">
+                                <img id="profileImage" class="profile-img" src="assets/img/icon.png" alt="프로필 사진" />
+                                <div class="hover-text">사진 변경</div>
+                            </label>
+
+                            <input type="file" id="imageInput" accept="image/*" style="display: none;" />
+                        </div>
+                    </div>
+                    <div class="row gx-5 justify-content-center">
+                        <div class="col-lg-8 col-xl-6">
+                            <!-- * * * * * * * * * * * * * * *-->
+                            <!-- * * SB Forms Contact Form * *-->
+                            <!-- * * * * * * * * * * * * * * *-->
+                            <!-- This form is pre-integrated with SB Forms.-->
+                            <!-- To make this form functional, sign up at-->
+                            <!-- https://startbootstrap.com/solution/contact-forms-->
+                            <!-- to get an API token!-->
+                            <form id="contactForm" data-sb-form-api-token="API_TOKEN">
+                                <!-- Password input -->
+                                <div class="form-floating mb-3">
+                                    <input class="form-control" id="password" type="password" placeholder="변경할 비밀번호를 입력하세요" data-sb-validations="required" />
+                                    <label for="password">새로운 비밀번호</label>
+                                    <div class="invalid-feedback" data-sb-feedback="password:required">변경할 비밀번호를 입력하세요.</div>
+                                </div>
+                                <!-- Confirm Password input -->
+                                <div class="form-floating mb-3">
+                                    <input class="form-control" id="confirmPassword" type="password" placeholder="비밀번호를 다시 입력하세요" data-sb-validations="required" />
+                                    <label for="confirmPassword">비밀번호 확인</label>
+                                    <div class="invalid-feedback" id="passwordMismatch" style="display: none;">비밀번호가 일치하지 않습니다.</div>
+                                </div>
+                                <!-- Submit success message-->
+                                <!---->
+                                <!-- This is what your users will see when the form-->
+                                <!-- has successfully submitted-->
+                                <div class="d-none" id="submitSuccessMessage">
+                                    <div class="text-center mb-3">
+                                        <div class="fw-bolder">회원 정보 수정이 완료되었습니다!</div>
+                                        To activate this form, sign up at
+                                        <br />
+                                        <a href="https://startbootstrap.com/solution/contact-forms">https://startbootstrap.com/solution/contact-forms</a>
+                                    </div>
+                                </div>
+                                <!-- Submit error message-->
+                                <!---->
+                                <!-- This is what your users will see when there is-->
+                                <!-- an error submitting the form-->
+                                <div class="d-none" id="submitErrorMessage"><div class="text-center text-danger mb-3">Error sending message!</div></div>
+                                <!-- Submit Button-->
+                                <div class="d-grid"><button class="btn btn-primary btn-lg" id="submitButton" type="submit">회원 정보 수정</button></div>
+                                <div class="Logout text-center mt-4"><small><a href="Log-in.html" class="Logout" id="logoutBtn">로그아웃</a></small></div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+    <!-- Vendor JS Files -->
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+    <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/vendor/php-email-form/validate.js"></script>
+
+    <!-- Template Main JS File -->
+    <script src="assets/js/main.js"></script>
+    <script>
+        const imageInput = document.getElementById('imageInput');
+        const profileImage = document.getElementById('profileImage');
+
+        profileImage.style.width = "150px";
+        profileImage.style.height = "150px";
+        profileImage.style.objectFit = "cover";
+        profileImage.style.borderRadius = "50%";
+        profileImage.style.border = "2px solid #ccc";
+
+        const savedImage = localStorage.getItem('profileImage');
+        if (savedImage) {
+        profileImage.src = savedImage;
+        }
+
+        imageInput.addEventListener('change', function () {
+        const file = this.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            profileImage.src = e.target.result;
+
+            profileImage.style.width = "150px";
+            profileImage.style.height = "150px";
+            profileImage.style.objectFit = "cover";
+            profileImage.style.borderRadius = "50%";
+            profileImage.style.border = "2px solid #ccc";
+
+            localStorage.setItem('profileImage', e.target.result);
+        };
+        reader.readAsDataURL(file);
+
+        document.getElementById('uploadTrigger').addEventListener('click', () => {
+            document.getElementById('imageInput').click();
+        });
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function (event) {
+        const pw = document.getElementById('password').value;
+        const confirm = document.getElementById('confirmPassword').value;
+        const errorMsg = document.getElementById('passwordMismatch');
+
+        if (pw !== confirm) {
+            event.preventDefault();
+            errorMsg.style.display = 'block';
+            document.getElementById('confirmPassword').classList.add('is-invalid');
+        } else {
+            errorMsg.style.display = 'none';
+            document.getElementById('confirmPassword').classList.remove('is-invalid');
+
+            event.preventDefault(); // 기본 폼 제출 막기
+
+            // 알림 띄우기
+            alert("회원 정보 수정이 완료되었습니다!");
+        }
+    });
+
+        document.getElementById('logoutBtn').addEventListener('click', function(event) {
+            event.preventDefault();  // a 태그 기본 이동 막기
+            localStorage.removeItem('isLoggedIn'); // 로그인 상태 제거
+            localStorage.removeItem('profileImage'); // 프로필 이미지도 같이 삭제 (원하면)
+            window.location.href = 'Log-in.html'; // 로그인 페이지로 이동
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+        if (localStorage.getItem('isLoggedIn') !== 'true') {
+            alert('로그인이 필요합니다.');
+            window.location.href = 'Log-in.html';
+        }
+        });
+
+    </script>
+</body>
+</html>
