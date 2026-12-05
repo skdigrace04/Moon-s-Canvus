@@ -1,0 +1,181 @@
+@font-face {
+    font-family: 'Ownglyph_ryurue-Rg';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2405-2@1.0/Ownglyph_ryurue-Rg.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    font-family: 'Ownglyph_ryurue-Rg', sans-serif;
+    background-color: #fff;
+    color: #444;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: 'Ownglyph_ryurue-Rg', sans-serif;
+}
+
+.logo-container {
+    margin-top: 30px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.logo-icon {
+    max-width: 100px;
+}
+
+.logo {
+    max-width: 250px;
+}
+
+section.py-5 {
+    padding: 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+}
+
+.bg-light {
+    background-color: #f6f4f4 !important;
+}
+
+.rounded-4 {
+    border-radius: 1rem;
+}
+
+.fw-bolder {
+    padding-top: 10px ;
+}
+
+.btn-primary {
+    background-color: #ffdd33;
+    border-color: #ffdd33;
+    color: #fff;
+    font-family: 'Ownglyph_ryurue-Rg', sans-serif;
+}
+
+.btn-primary:hover {
+    background-color: #e6c900;
+    border-color: #e6c900;
+}
+
+.feature {
+    background-color: #ffdd33 !important;
+}
+
+.form-control {
+    border-radius: 0.5rem;
+    font-family: 'Ownglyph_ryurue-Rg', sans-serif;
+    font-size: 16px;
+}
+
+.form-floating > .form-control {
+    height: 2.5rem;
+    padding: 0.25rem 0.75rem;
+}
+
+.form-floating > label {
+    padding: 0.6rem 0.9rem;
+    font-size: 14px;
+    color: #777;
+}
+
+
+
+textarea.form-control {
+    resize: none;
+}
+
+.text-muted {
+    color: #777 !important;
+}
+
+.back-to-top {
+    position: fixed;
+    visibility: hidden;
+    opacity: 0;
+    right: 15px;
+    bottom: 15px;
+    z-index: 996;
+    background: #ffdd33;
+    width: 40px;
+    height: 40px;
+    border-radius: 50px;
+    transition: all 0.4s;
+}
+
+.back-to-top i {
+    font-size: 25px;
+    color: #fff;
+    line-height: 0;
+}
+
+.back-to-top:hover {
+    background: #e6c900;
+    color: #fff;
+}
+
+.back-to-top.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* 가운데 정렬 */
+.text-center {
+    text-align: center !important;
+}
+
+.bg-light.rounded-4.py-5.px-4 {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.05);
+}
+
+/* 폼 입력 요소 간격 조정 */
+.form-floating {
+    margin-bottom: 1.5rem;
+}
+
+/* 텍스트 중앙 정렬 */
+.text-center {
+    text-align: center !important;
+}
+
+/* 텍스트 상자 padding 조정 */
+.form-control {
+    padding: 1.25rem 1rem;
+    font-size: 16px;
+    font-family: 'Ownglyph_ryurue-Rg', sans-serif;
+}
+
+/* 제출 버튼 넓이 제한 및 가운데 정렬 */
+.d-grid {
+    padding-top: 15px;
+    display: flex !important;
+    justify-content: center;
+}
+
+#submitButton {
+    width: 100%;
+    border-radius: 0.5rem;
+    padding: 5px;
+}
+
+.signup a {
+    color: inherit;
+    text-decoration: none;
+    font-size: 15px;
+    color: #ffdd33;
+}
+
+.ms-2:hover {
+    color: #e6c900;
+}
